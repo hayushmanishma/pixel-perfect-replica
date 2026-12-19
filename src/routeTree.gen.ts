@@ -10,9 +10,13 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApiPublicFavoritesRouteImport } from './routes/api/public/favorites'
 import { Route as ApiPublicImageRouteImport } from './routes/api/public/image'
+import { Route as ApiPublicPacksRouteImport } from './routes/api/public/packs'
+import { Route as ApiPublicProfileRouteImport } from './routes/api/public/profile'
 import { Route as ApiPublicReportsRouteImport } from './routes/api/public/reports'
 import { Route as ApiPublicSearchRouteImport } from './routes/api/public/search'
+import { Route as ApiPublicStickersRouteImport } from './routes/api/public/stickers'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 
 const IndexRoute = IndexRouteImport.update({
@@ -20,9 +24,24 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicFavoritesRoute = ApiPublicFavoritesRouteImport.update({
+  id: '/api/public/favorites',
+  path: '/api/public/favorites',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicImageRoute = ApiPublicImageRouteImport.update({
   id: '/api/public/image',
   path: '/api/public/image',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicPacksRoute = ApiPublicPacksRouteImport.update({
+  id: '/api/public/packs',
+  path: '/api/public/packs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicProfileRoute = ApiPublicProfileRouteImport.update({
+  id: '/api/public/profile',
+  path: '/api/public/profile',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicReportsRoute = ApiPublicReportsRouteImport.update({
@@ -35,6 +54,11 @@ const ApiPublicSearchRoute = ApiPublicSearchRouteImport.update({
   path: '/api/public/search',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicStickersRoute = ApiPublicStickersRouteImport.update({
+  id: '/api/public/stickers',
+  path: '/api/public/stickers',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
   id: '/api/public/version',
   path: '/api/public/version',
@@ -43,55 +67,83 @@ const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/api/public/favorites': typeof ApiPublicFavoritesRoute
   '/api/public/image': typeof ApiPublicImageRoute
+  '/api/public/packs': typeof ApiPublicPacksRoute
+  '/api/public/profile': typeof ApiPublicProfileRoute
   '/api/public/reports': typeof ApiPublicReportsRoute
   '/api/public/search': typeof ApiPublicSearchRoute
+  '/api/public/stickers': typeof ApiPublicStickersRoute
   '/api/public/version': typeof ApiPublicVersionRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/api/public/favorites': typeof ApiPublicFavoritesRoute
   '/api/public/image': typeof ApiPublicImageRoute
+  '/api/public/packs': typeof ApiPublicPacksRoute
+  '/api/public/profile': typeof ApiPublicProfileRoute
   '/api/public/reports': typeof ApiPublicReportsRoute
   '/api/public/search': typeof ApiPublicSearchRoute
+  '/api/public/stickers': typeof ApiPublicStickersRoute
   '/api/public/version': typeof ApiPublicVersionRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/api/public/favorites': typeof ApiPublicFavoritesRoute
   '/api/public/image': typeof ApiPublicImageRoute
+  '/api/public/packs': typeof ApiPublicPacksRoute
+  '/api/public/profile': typeof ApiPublicProfileRoute
   '/api/public/reports': typeof ApiPublicReportsRoute
   '/api/public/search': typeof ApiPublicSearchRoute
+  '/api/public/stickers': typeof ApiPublicStickersRoute
   '/api/public/version': typeof ApiPublicVersionRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/api/public/favorites'
     | '/api/public/image'
+    | '/api/public/packs'
+    | '/api/public/profile'
     | '/api/public/reports'
     | '/api/public/search'
+    | '/api/public/stickers'
     | '/api/public/version'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/api/public/favorites'
     | '/api/public/image'
+    | '/api/public/packs'
+    | '/api/public/profile'
     | '/api/public/reports'
     | '/api/public/search'
+    | '/api/public/stickers'
     | '/api/public/version'
   id:
     | '__root__'
     | '/'
+    | '/api/public/favorites'
     | '/api/public/image'
+    | '/api/public/packs'
+    | '/api/public/profile'
     | '/api/public/reports'
     | '/api/public/search'
+    | '/api/public/stickers'
     | '/api/public/version'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ApiPublicFavoritesRoute: typeof ApiPublicFavoritesRoute
   ApiPublicImageRoute: typeof ApiPublicImageRoute
+  ApiPublicPacksRoute: typeof ApiPublicPacksRoute
+  ApiPublicProfileRoute: typeof ApiPublicProfileRoute
   ApiPublicReportsRoute: typeof ApiPublicReportsRoute
   ApiPublicSearchRoute: typeof ApiPublicSearchRoute
+  ApiPublicStickersRoute: typeof ApiPublicStickersRoute
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
 }
 
@@ -104,11 +156,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/favorites': {
+      id: '/api/public/favorites'
+      path: '/api/public/favorites'
+      fullPath: '/api/public/favorites'
+      preLoaderRoute: typeof ApiPublicFavoritesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/image': {
       id: '/api/public/image'
       path: '/api/public/image'
       fullPath: '/api/public/image'
       preLoaderRoute: typeof ApiPublicImageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/packs': {
+      id: '/api/public/packs'
+      path: '/api/public/packs'
+      fullPath: '/api/public/packs'
+      preLoaderRoute: typeof ApiPublicPacksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/profile': {
+      id: '/api/public/profile'
+      path: '/api/public/profile'
+      fullPath: '/api/public/profile'
+      preLoaderRoute: typeof ApiPublicProfileRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/reports': {
@@ -125,6 +198,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicSearchRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/stickers': {
+      id: '/api/public/stickers'
+      path: '/api/public/stickers'
+      fullPath: '/api/public/stickers'
+      preLoaderRoute: typeof ApiPublicStickersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/version': {
       id: '/api/public/version'
       path: '/api/public/version'
@@ -137,9 +217,13 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ApiPublicFavoritesRoute: ApiPublicFavoritesRoute,
   ApiPublicImageRoute: ApiPublicImageRoute,
+  ApiPublicPacksRoute: ApiPublicPacksRoute,
+  ApiPublicProfileRoute: ApiPublicProfileRoute,
   ApiPublicReportsRoute: ApiPublicReportsRoute,
   ApiPublicSearchRoute: ApiPublicSearchRoute,
+  ApiPublicStickersRoute: ApiPublicStickersRoute,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
 }
 export const routeTree = rootRouteImport

@@ -30,6 +30,61 @@ export type Database = {
         }
         Relationships: []
       }
+      favorites: {
+        Row: {
+          asset: NonNullable<Json>
+          asset_id: string
+          created_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          asset: NonNullable<Json>
+          asset_id: string
+          created_at?: string
+          user_id?: string
+        }
+        Update: {
+          asset?: NonNullable<Json>
+          asset_id?: string
+          created_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "favorites_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          display_name: string
+          id: string
+          settings: NonNullable<Json>
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          display_name?: string
+          id: string
+          settings?: NonNullable<Json>
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          display_name?: string
+          id?: string
+          settings?: NonNullable<Json>
+          updated_at?: string
+        }
+        Relationships: []
+      }
       report_rate_limits: {
         Row: {
           count: number
@@ -48,6 +103,81 @@ export type Database = {
           window_start?: string
         }
         Relationships: []
+      }
+      sticker_packs: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          position: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id: string
+          name: string
+          position?: number
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          position?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sticker_packs_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      stickers: {
+        Row: {
+          created_at: string
+          id: string
+          image_base64: string
+          mime: string
+          pack_id: string
+          position: number
+          title: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id: string
+          image_base64: string
+          mime?: string
+          pack_id: string
+          position?: number
+          title?: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          image_base64?: string
+          mime?: string
+          pack_id?: string
+          position?: number
+          title?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "stickers_user_id_pack_id_fkey"
+            columns: ["user_id", "pack_id"]
+            isOneToOne: false
+            referencedRelation: "sticker_packs"
+            referencedColumns: ["user_id", "id"]
+          },
+        ]
       }
       takedown_reports: {
         Row: {
